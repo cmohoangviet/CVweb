@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Nguyễn Việt Anh – Trưởng phòng Marketing. 7 năm Marketing và quản trị, từng điều hành các khối Ads, Media, Sale Online.">
+<title>Nguyễn Việt Anh – Trưởng phòng Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020;--card:#121a30;--text:#eef1fa;--muted:#a9b1c6;
+  --teal:#22d3c5;--violet:#8b5cf6;--line:rgba(255,255,255,.12);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.65;overflow-x:hidden;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+section{padding:44px 0}
+.grad{background:linear-gradient(90deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+h2{font-size:1.65rem;font-weight:800;line-height:1.25;margin-bottom:28px}
+h2 .grad{display:inline-block}
+
+/* Nền chuyển động */
+.aurora{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.aurora i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:rgba(34,211,197,.35);animation:drift1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:55vmax;height:55vmax;right:-20vmax;top:10vmax;background:rgba(139,92,246,.4);animation:drift2 26s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:45vmax;height:45vmax;left:20vmax;bottom:-25vmax;background:rgba(80,120,255,.25);animation:drift1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(12vmax,10vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-14vmax,8vmax) scale(.9)}}
+
+/* Thanh tiến độ và menu */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--teal),var(--violet));z-index:30}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:16px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:.02em}
+.nav ul{display:none;gap:24px}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;padding:8px 0;transition:color .2s}
+.nav ul a:hover{color:var(--teal)}
+.nav .mini{min-height:44px;padding:8px 18px;font-size:.95rem;border-radius:12px}
+
+/* Nút */
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:14px;font:inherit;font-weight:600;text-decoration:none;text-align:center;color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.05);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn:not(.btn-primary):hover{border-color:var(--teal);background:rgba(34,211,197,.08);transform:translateY(-2px)}
+.btn-primary{position:relative;overflow:hidden;color:#06121a;font-weight:700;font-size:1.05rem;border:0;background:linear-gradient(90deg,var(--teal),#7c8cf8 70%,var(--violet));box-shadow:0 8px 28px rgba(34,211,197,.28)}
+.btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(124,140,248,.45)}
+
+/* Hero */
+.hero{padding:40px 0 28px;text-align:center}
+.photo{position:relative;width:200px;aspect-ratio:4/5;margin:0 auto 24px;padding:4px;border-radius:28px;background:conic-gradient(from var(--a,0deg),var(--teal),var(--violet),var(--teal));animation:fadein .9s ease both,spin 8s linear infinite,float 6s ease-in-out infinite;box-shadow:0 0 60px rgba(139,92,246,.35)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:24px;background:#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(34,211,197,.4);background:rgba(34,211,197,.08);color:var(--teal);font-weight:600;font-size:.9rem;margin-bottom:16px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,197,.6)}100%{box-shadow:0 0 0 10px rgba(34,211,197,0)}}
+h1{font-size:2.15rem;font-weight:800;line-height:1.15}
+.role{margin-top:10px;font-size:1.25rem;font-weight:600;color:var(--teal)}
+.sub{margin-top:4px;color:var(--muted)}
+.lead{margin-top:18px;color:#d3d9ea;max-width:56ch}
+.hero .actions{display:grid;gap:12px;margin-top:28px;max-width:340px;margin-left:auto;margin-right:auto}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.pill{padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.9rem;color:var(--muted)}
+
+/* Thẻ */
+.card{--mx:50%;--my:0%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;min-width:0;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(34,211,197,.14),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgba(34,211,197,.45);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+
+/* Giới thiệu */
+.about p{color:#d3d9ea;max-width:70ch}
+.strengths{display:grid;gap:16px;margin-top:28px}
+.strengths h3{font-size:1.05rem;margin-bottom:8px}
+.strengths .ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,rgba(34,211,197,.25),rgba(139,92,246,.25));border:1px solid var(--line);font-weight:800;color:var(--teal)}
+.strengths p{color:var(--muted);font-size:.98rem}
+
+/* Kinh nghiệm */
+.tl{position:relative;display:grid;gap:20px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--violet) 60%,transparent)}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-30px;top:26px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--teal);box-shadow:0 0 0 0 rgba(34,211,197,.5)}
+.tl-item.now::before{animation:pulse 2s ease-out infinite;background:var(--teal)}
+.date{display:inline-block;font-weight:700;font-size:.95rem;color:var(--teal);border:1px solid rgba(34,211,197,.4);border-radius:999px;padding:2px 14px;margin-bottom:12px}
+.job h3{font-size:1.2rem;line-height:1.4}
+.org{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.job ul{margin-top:12px}
+.job li{position:relative;padding-left:20px;margin-top:8px}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet))}
+.job li b{color:var(--text)}
+.job li span{color:var(--muted)}
+
+/* Học vấn */
+.edu .card{display:grid;gap:4px}
+.edu h3{font-size:1.15rem}
+.edu p{color:var(--muted)}
+
+/* Kỹ năng */
+.skills{display:grid;gap:16px}
+.skills h3{font-size:1.1rem;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.95rem;color:var(--text);transition:border-color .2s,background .2s,transform .2s}
+.chip:hover{border-color:var(--teal);background:rgba(34,211,197,.1);transform:translateY(-2px)}
+
+/* Liên hệ */
+.cta{text-align:center;padding:36px 20px}
+.cta p{color:var(--muted);max-width:46ch;margin:0 auto 24px}
+.cta .btns{display:grid;gap:12px;max-width:360px;margin:0 auto}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:.9rem;padding:24px 20px 40px}
+
+/* Hiệu ứng xuất hiện khi cuộn */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.hero>div{animation:rise .9s ease .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fadein{from{opacity:0}}
+
+@media (min-width:720px){
+  .wrap{padding:0 32px}
+  section{padding:64px 0}
+  .nav ul{display:flex}
+  .hero{padding-top:72px;text-align:left;display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center}
+  .photo{width:260px;margin:0}
+  .hero .actions{grid-template-columns:1fr 1fr;max-width:460px;margin-left:0}
+  .pills{justify-content:flex-start}
+  h1{font-size:3rem}
+  h2{font-size:2rem}
+  .strengths{grid-template-columns:repeat(3,1fr)}
+  .skills{grid-template-columns:repeat(3,1fr)}
+  .cta .btns{grid-template-columns:repeat(3,1fr);max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="grad">Nguyễn Việt Anh</span></a>
+    <ul>
+      <li><a href="#gioi-thieu">Giới thiệu</a></li>
+      <li><a href="#kinh-nghiem">Kinh nghiệm</a></li>
+      <li><a href="#ky-nang">Kỹ năng</a></li>
+      <li><a href="#lien-he">Liên hệ</a></li>
+    </ul>
+    <a class="btn btn-primary mini" href="CV-Truong-phong-Marketing.pdf" download>Tải CV</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <div class="photo"><img src="anh-chan-dung.jpg" alt="Chân dung Nguyễn Việt Anh" width="400" height="500"></div>
+  <div>
+    <span class="tag">Ứng tuyển Trưởng phòng Marketing</span>
+    <h1>Nguyễn Việt Anh</h1>
+    <p class="role">Trưởng phòng Marketing</p>
+    <p class="sub">7 năm Marketing và quản trị</p>
+    <p class="lead">Từng điều hành các khối Ads, Media và Sale Online ở vai trò Giám đốc Marketing, hiện ứng dụng AI vào sản xuất nội dung và vận hành.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="CV-Truong-phong-Marketing.pdf" download>Tải CV</a>
+      <a class="btn" href="https://zalo.me/0798968888">Nhắn Zalo</a>
+    </div>
+    <div class="pills"><span class="pill">Ads</span><span class="pill">Media</span><span class="pill">Sale Online</span><span class="pill">Thương hiệu</span><span class="pill">AI</span></div>
+  </div>
+</header>
+
+<section id="gioi-thieu" class="about">
+  <p class="eyebrow reveal">Giới thiệu</p>
+  <h2 class="reveal"><span class="grad">Mục tiêu nghề nghiệp</span></h2>
+  <p class="reveal">Với 7 năm kinh nghiệm Marketing và quản trị, trong đó có giai đoạn đảm nhận vị trí Giám đốc Marketing trong ngành dịch vụ, hiện tại ở lĩnh vực mới và chuyên môn mới, tôi muốn ứng tuyển vị trí Trưởng phòng Marketing: xây dựng chiến lược gắn với doanh thu, phát triển đội ngũ và tối ưu hiệu quả ngân sách, ứng dụng AI vào quy trình làm việc.</p>
+  <div class="strengths stagger">
+    <div class="card reveal"><span class="ico">01</span><h3>Chiến lược và ngân sách</h3><p>Lập chiến lược và kế hoạch marketing, phân bổ ngân sách, báo cáo ban lãnh đạo.</p></div>
+    <div class="card reveal"><span class="ico">02</span><h3>Xây dựng đội ngũ</h3><p>Tuyển dụng, đào tạo, phát triển đội ngũ và các trưởng phòng Ads, Media, Sale Online.</p></div>
+    <div class="card reveal"><span class="ico">03</span><h3>KPI và quy trình</h3><p>Thiết kế KPI, cơ chế lương thưởng và quy trình phối hợp giữa Ads, Media và Sale.</p></div>
+    <div class="card reveal"><span class="ico">04</span><h3>Thương hiệu, truyền thông</h3><p>Định vị thương hiệu, xây hình ảnh doanh nghiệp, phát triển kênh social.</p></div>
+    <div class="card reveal"><span class="ico">05</span><h3>Quảng cáo đa kênh</h3><p>Facebook, TikTok, Zalo, Google, YouTube; xây funnel, tracking/UTM, đo CTR, CPC, CPA, ROAS, CAC/LTV.</p></div>
+    <div class="card reveal"><span class="ico">06</span><h3>Ứng dụng AI</h3><p>Làm content, ảnh, video, giọng đọc bằng AI; xây trợ lý AI và dùng AI Agent để tự động hoá công việc.</p></div>
+  </div>
+</section>
+
+<section id="kinh-nghiem">
+  <p class="eyebrow reveal">Kinh nghiệm</p>
+  <h2 class="reveal"><span class="grad">Hành trình làm việc</span></h2>
+  <div class="tl">
+    <div class="tl-item now reveal">
+      <article class="card job">
+        <span class="date">2026 – nay</span>
+        <h3>Freelance Team</h3>
+        <ul>
+          <li>Tạo lập kênh Affiliate với nội dung AI</li>
+          <li>Làm hình ảnh, video, voice AI cho đơn vị bán hàng tại Việt Nam và công ty fulfillment Đông Nam Á</li>
+          <li>Xây trợ lý AI cá nhân</li>
+          <li>Đào tạo (freelance) nhân sự về công cụ AI</li>
+        </ul>
+      </article>
+    </div>
+    <div class="tl-item reveal">
+      <article class="card job">
+        <span class="date">2020 – 2025</span>
+        <h3>Giám đốc Marketing</h3>
+        <p class="org">Công ty TNHH Thương mại và Dịch vụ MBA Việt Nam và công ty con là Công ty TNHH Nha khoa và Thẩm mỹ Miami</p>
+        <ul>
+          <li><b>Quy mô:</b> <span>ngân sách quảng cáo 2–5 tỷ/tháng, doanh thu 10–20 tỷ/tháng</span></li>
+          <li><b>Đội ngũ điều hành:</b> <span>Ads (2 trưởng phòng, 25–30 nhân viên); Media (1 trưởng phòng, 3 content biên kịch, 3 editor, 3 thiết kế, 2 quay dựng); Sale Online (1 trưởng phòng, 20 nhân viên)</span></li>
+          <li><b>Chiến lược và ngân sách:</b> <span>lập chiến lược, kế hoạch marketing, phân bổ ngân sách, báo cáo ban lãnh đạo</span></li>
+          <li><b>Nhân sự:</b> <span>tuyển dụng, đào tạo, phát triển đội ngũ và trưởng phòng</span></li>
+          <li><b>Vận hành:</b> <span>thiết kế KPI, cơ chế lương thưởng, quy trình phối hợp Ads – Media – Sale</span></li>
+          <li><b>Thương hiệu:</b> <span>định vị thương hiệu và quản lý hoạt động truyền thông</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="tl-item reveal">
+      <article class="card job">
+        <span class="date">2019 – 2020</span>
+        <h3>Team Leader / Marketing Manager</h3>
+        <p class="org">Nevada, Korean, Miami (phòng khám và thẩm mỹ viện)</p>
+        <ul>
+          <li>Xây dựng kế hoạch Marketing cho team theo kế hoạch công ty</li>
+          <li>Quản lý đội Media: quay dựng, thiết kế, sản xuất nội dung; định hướng xây dựng thương hiệu</li>
+          <li>Trực tiếp điều hành chiến dịch Facebook, TikTok, Zalo, YouTube, Google Ads: từ nghiên cứu thị trường, lập kế hoạch, phân bổ ngân sách đến triển khai</li>
+          <li>Theo dõi và phân tích CTR, CPC, CPA, ROI để tối ưu chiến dịch, đào tạo và điều chỉnh hoạt động của team</li>
+        </ul>
+      </article>
+    </div>
+    <div class="tl-item reveal">
+      <article class="card job">
+        <span class="date">2017 – 2019</span>
+        <h3>Tổ chức sự kiện và booking PG, PB, người mẫu</h3>
+        <ul>
+          <li>Lên ý tưởng, kịch bản và phối hợp triển khai sự kiện: khai trương, ra mắt sản phẩm, activation tại điểm bán</li>
+          <li>Tìm kiếm, tuyển chọn, booking và điều phối PG, PB, người mẫu theo yêu cầu từng chương trình</li>
+          <li>Làm việc với khách hàng và nhà cung cấp, quản lý chi phí, giám sát tiến độ và xử lý phát sinh tại sự kiện</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="hoc-van" class="edu">
+  <p class="eyebrow reveal">Học vấn</p>
+  <h2 class="reveal"><span class="grad">Học vấn</span></h2>
+  <div class="card reveal">
+    <h3>Xây dựng Dân dụng – Đại học Thủy Lợi</h3>
+    <p>2014 – 2019</p>
+  </div>
+</section>
+
+<section id="ky-nang">
+  <p class="eyebrow reveal">Kỹ năng</p>
+  <h2 class="reveal"><span class="grad">Kỹ năng chuyên môn</span></h2>
+  <div class="skills">
+    <div class="card reveal">
+      <h3>Quản trị</h3>
+      <div class="chips"><span class="chip">Chiến lược và ngân sách</span><span class="chip">Tuyển dụng, đào tạo</span><span class="chip">KPI, lương thưởng, quy trình</span><span class="chip">Thương hiệu, truyền thông</span><span class="chip">CRM</span></div>
+    </div>
+    <div class="card reveal">
+      <h3>Quảng cáo đa kênh</h3>
+      <div class="chips"><span class="chip">Facebook</span><span class="chip">TikTok</span><span class="chip">Zalo</span><span class="chip">Google</span><span class="chip">YouTube Ads</span><span class="chip">CTR</span><span class="chip">CPC</span><span class="chip">CPA</span><span class="chip">ROAS</span><span class="chip">CAC/LTV</span></div>
+    </div>
+    <div class="card reveal">
+      <h3>AI nâng cao</h3>
+      <div class="chips"><span class="chip">Content</span><span class="chip">Kịch bản</span><span class="chip">Ảnh</span><span class="chip">Thiết kế</span><span class="chip">Video</span><span class="chip">Giọng đọc</span><span class="chip">Phân tích</span><span class="chip">Trợ lý AI</span><span class="chip">AI Agent với Claude Code</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="so-thich">
+  <p class="eyebrow reveal">Sở thích</p>
+  <h2 class="reveal"><span class="grad">Ngoài công việc</span></h2>
+  <div class="chips reveal"><span class="chip">Gym</span><span class="chip">Pickleball</span><span class="chip">AI</span><span class="chip">Truyền thông</span><span class="chip">Xu hướng kinh doanh</span></div>
+</section>
+
+<section id="lien-he">
+  <div class="card cta glow reveal">
+    <p class="eyebrow">Liên hệ</p>
+    <h2><span class="grad">Cùng trao đổi về vị trí Trưởng phòng Marketing</span></h2>
+    <p>Tải CV để xem đầy đủ, hoặc nhắn Zalo và gọi trực tiếp.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="CV-Truong-phong-Marketing.pdf" download>Tải CV</a>
+      <a class="btn" href="https://zalo.me/0798968888">Nhắn Zalo</a>
+      <a class="btn" href="tel:0798968888">Gọi 079.896.8888</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>© Nguyễn Việt Anh</footer>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  d.classList.add('js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hiện dần khi cuộn tới */
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  document.querySelectorAll('.stagger').forEach(function(g){
+    [].slice.call(g.children).forEach(function(c,i){c.style.transitionDelay=(i%3)*90+'ms'});
+  });
+  if(!('IntersectionObserver' in window)||reduce){items.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(e){io.observe(e)});
+  }
+
+  /* Thanh tiến độ cuộn */
+  var bar=document.querySelector('.progress'),tick=false;
+  function upd(){
+    var h=d.scrollHeight-innerHeight;
+    bar.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0);
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  upd();
+
+  /* Vệt sáng theo con trỏ trên thẻ (chỉ máy tính) */
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.card').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
